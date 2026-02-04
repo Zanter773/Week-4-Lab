@@ -10,35 +10,36 @@ import random
 #Setting up all the lists needed
 cardValues = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]
 cardSuits = ["c", "h", "s", "d"]
-drawnCards = []
+
+#Value is a dummy string to help later
+drawnCards = ["value"]
 
 # User input
 cardNumber = int(input("How many cards would you like to draw? "))
 
-print(cardNumber)
 
-
-# Main Loop for determining randomness
+# Loop for the cards
 for number in range(cardNumber):
-    # Makes the random numbers
-    valueNum = random.randint(0,12)
-    suitNum = random.randint(0,3)
- 
-    #Makes the random numbers into the proper values. (IE 12 = K)
-    value = cardValues[valueNum]
-    suit = cardSuits[suitNum]
-    
-    #Puts the new cards into a list
-    card = value + suit
+    # This is a dummy string to get inside the loop
+    card = "value"
     while card in drawnCards:
+        
+        # The random values of the card is determined
         valueNum = random.randint(0,12)
         suitNum = random.randint(0,3)
         
+        # The cards are corrected. Ie: a value of 0 = A or 12 = K
         value = cardValues[valueNum]
         suit = cardSuits[suitNum]
 
+        # The card is made
         card = value + suit
+    
+    # Card is added to list
     drawnCards.append(card)
-        
-print(cardNumber)
+
+# Removing Dummy value
+drawnCards.remove("value")
+
 print(drawnCards)
+print(cardNumber)
